@@ -10,6 +10,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+
+// --------------------------INI NAMA SISWANYA---------------------------
+
         Siswa::create([
             'nama' => 'Ahmad Fauzan',
             'kelas' => 'XI PPLG 1',
@@ -33,6 +36,8 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => 'Perempuan',
             'no_hp' => '081234567892',
         ]);
+
+// --------------------------INI OBATNYAAAA---------------------------
 
         Obat::create([
             'nama_obat' => 'Paracetamol',

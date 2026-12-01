@@ -1,0 +1,58 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Obat')
+
+@section('content')
+<div class="mb-4">
+    <a href="{{ route('obat.index') }}" class="text-xs text-stone-500 hover:text-stone-800">&larr; Kembali ke Stok Obat</a>
+</div>
+
+<div class="bg-white border border-stone-200 p-6 rounded-xl max-w-lg">
+    <h1 class="text-lg font-bold text-stone-900 mb-4">Tambah Obat</h1>
+
+    @if ($errors->any())
+        <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+            <ul class="list-disc pl-4">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('obat.store') }}" method="POST" class="space-y-4">
+        @csrf
+
+        <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Obat</label>
+            <input type="text" name="nama_obat" value="{{ old('nama_obat') }}" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Kategori</label>
+            <input type="text" name="kategori" value="{{ old('kategori') }}" placeholder="Contoh: Obat Demam" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Jumlah Stok</label>
+                <input type="number" name="jumlah_stok" value="{{ old('jumlah_stok', 0) }}" min="0" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Satuan</label>
+                <input type="text" name="satuan" value="{{ old('satuan') }}" placeholder="tablet, pcs, botol" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Tanggal Kadaluarsa</label>
+            <input type="date" name="tanggal_kadaluarsa" value="{{ old('tanggal_kadaluarsa') }}" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700">Simpan</button>
+            <a href="{{ route('obat.index') }}" class="border border-stone-300 text-stone-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-100">Batal</a>
+        </div>
+    </form>
+</div>
+@endsection
