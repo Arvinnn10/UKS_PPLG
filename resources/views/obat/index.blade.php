@@ -19,6 +19,7 @@
             <thead>
                 <tr class="border-b border-stone-200 bg-stone-50 text-left text-[11px] uppercase tracking-wider text-stone-500">
                     <th class="px-4 py-3 font-semibold">No</th>
+                    <th class="px-4 py-3 font-semibold">Foto</th>
                     <th class="px-4 py-3 font-semibold">Nama Obat</th>
                     <th class="px-4 py-3 font-semibold">Kategori</th>
                     <th class="px-4 py-3 font-semibold">Stok</th>
@@ -30,6 +31,15 @@
                 @forelse ($obat as $item)
                     <tr class="hover:bg-stone-50/70">
                         <td class="px-4 py-3 text-stone-500 tabular-nums">{{ $loop->iteration }}</td>
+                        <td class="px-4 py-3">
+                            @if ($item->foto)
+                                <img src="{{ asset('storage/' . $item->foto) }}" alt="{{ $item->nama_obat }}" class="w-11 h-11 object-cover rounded-lg border border-stone-200">
+                            @else
+                                <div class="w-11 h-11 rounded-lg bg-stone-100 border border-stone-200 flex items-center justify-center text-[10px] text-stone-400">
+                                    No Foto
+                                </div>
+                            @endif
+                        </td>
                         <td class="px-4 py-3 font-medium text-stone-900">{{ $item->nama_obat }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $item->kategori }}</td>
                         <td class="px-4 py-3 tabular-nums">
@@ -51,7 +61,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-8 text-center text-stone-500">Belum ada data obat.</td>
+                        <td colspan="7" class="px-4 py-8 text-center text-stone-500">Belum ada data obat.</td>
                     </tr>
                 @endforelse
             </tbody>

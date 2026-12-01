@@ -8,9 +8,17 @@
         <h1 class="text-xl font-bold text-stone-900">Riwayat Kunjungan UKS</h1>
         <p class="text-xs text-stone-500 mt-0.5">Catatan siswa yang berkunjung dan obat yang diberikan</p>
     </div>
-    <a href="{{ route('kunjungan.create') }}" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition">
-        + Catat Kunjungan
-    </a>
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('kunjungan.exportPdf') }}" class="border border-stone-300 bg-white text-stone-700 px-3 py-2 rounded-lg text-sm font-medium hover:bg-stone-100 transition">
+            Export PDF
+        </a>
+        <a href="{{ route('kunjungan.exportExcel') }}" class="border border-stone-300 bg-white text-stone-700 px-3 py-2 rounded-lg text-sm font-medium hover:bg-stone-100 transition">
+            Export Excel
+        </a>
+        <a href="{{ route('kunjungan.create') }}" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition">
+            + Catat Kunjungan
+        </a>
+    </div>
 </div>
 
 <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">

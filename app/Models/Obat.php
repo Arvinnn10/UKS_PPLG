@@ -12,6 +12,7 @@ class Obat extends Model
         'jumlah_stok',
         'satuan',
         'tanggal_kadaluarsa',
+        'foto',
     ];
 
     public function kunjungans()

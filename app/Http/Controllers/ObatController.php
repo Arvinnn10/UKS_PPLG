@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Obat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ObatController extends Controller
 {
@@ -26,7 +27,12 @@ class ObatController extends Controller
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:50',
             'tanggal_kadaluarsa' => 'required|date',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('obat', 'public');
+        }
 
         Obat::create($data);
 
@@ -46,7 +52,15 @@ class ObatController extends Controller
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:50',
             'tanggal_kadaluarsa' => 'required|date',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            if ($obat->foto) {
+                Storage::disk('public')->delete($obat->foto);
+            }
+            $data['foto'] = $request->file('foto')->store('obat', 'public');
+        }
 
         $obat->update($data);
 
@@ -55,6 +69,10 @@ class ObatController extends Controller
 
     public function destroy(Obat $obat)
     {
+        if ($obat->foto) {
+            Storage::disk('public')->delete($obat->foto);
+        }
+
         $obat->delete();
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil dihapus.');

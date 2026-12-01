@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('jumlah_stok');
             $table->string('satuan');
             $table->date('tanggal_kadaluarsa');
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

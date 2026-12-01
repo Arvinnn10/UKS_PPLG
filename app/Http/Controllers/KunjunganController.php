@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\Siswa;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class KunjunganController extends Controller
@@ -91,5 +92,23 @@ class KunjunganController extends Controller
         $kunjungan->delete();
 
         return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dihapus.');
+    }
+
+    public function exportPdf()
+    {
+        $kunjungan = Kunjungan::with(['siswa', 'obat'])->latest()->get();
+        $pdf = Pdf::loadView('kunjungan.pdf', compact('kunjungan'));
+
+        return $pdf->download('laporan-kunjungan-uks.pdf');
+    }
+
+    public function exportExcel()
+    {
+        $kunjungan = Kunjungan::with(['siswa', 'obat'])->latest()->get();
+
+        return response()
+            ->view('kunjungan.excel', compact('kunjungan'))
+            ->header('Content-Type', 'application/vnd.ms-excel')
+            ->header('Content-Disposition', 'attachment; filename="laporan-kunjungan-uks.xls"');
     }
 }

@@ -20,7 +20,7 @@
         </div>
     @endif
 
-    <form action="{{ route('obat.store') }}" method="POST" class="space-y-4">
+    <form action="{{ route('obat.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
         @csrf
 
         <div>
@@ -47,6 +47,11 @@
         <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Tanggal Kadaluarsa</label>
             <input type="date" name="tanggal_kadaluarsa" value="{{ old('tanggal_kadaluarsa') }}" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-600" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Foto Obat (Opsional)</label>
+            <input type="file" name="foto" accept="image/*" class="w-full border border-stone-300 rounded-lg px-3 py-1.5 text-sm file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-stone-100 file:text-stone-700 hover:file:bg-stone-200">
         </div>
 
         <div class="pt-2 flex gap-2">
