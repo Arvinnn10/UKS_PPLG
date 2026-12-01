@@ -22,7 +22,7 @@ class ObatController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'nama_obat' => 'required|string|max:255',
+            'nama_obat' => 'required|string|max:255|unique:obats,nama_obat',
             'kategori' => 'required|string|max:100',
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:50',
@@ -47,7 +47,7 @@ class ObatController extends Controller
     public function update(Request $request, Obat $obat)
     {
         $data = $request->validate([
-            'nama_obat' => 'required|string|max:255',
+            'nama_obat' => 'required|string|max:255|unique:obats,nama_obat,' . $obat->id,
             'kategori' => 'required|string|max:100',
             'jumlah_stok' => 'required|integer|min:0',
             'satuan' => 'required|string|max:50',

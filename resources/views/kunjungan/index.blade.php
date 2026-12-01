@@ -31,7 +31,9 @@
                     <th class="px-4 py-3 font-semibold">Siswa</th>
                     <th class="px-4 py-3 font-semibold">Keluhan</th>
                     <th class="px-4 py-3 font-semibold">Obat Diberikan</th>
-                    <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                    @if (auth()->user()->role === 'admin')
+                        <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                    @endif
                 </tr>
             </thead>
             <tbody class="divide-y divide-stone-200">
@@ -52,16 +54,18 @@
                                 <span class="text-stone-400">-</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3">
-                            <div class="flex justify-end gap-2">
-                                <a href="{{ route('kunjungan.edit', $item->id) }}" class="px-2.5 py-1 rounded border border-stone-300 text-stone-700 text-xs font-medium hover:bg-stone-100">Edit</a>
-                                <form action="{{ route('kunjungan.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="px-2.5 py-1 rounded border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50">Hapus</button>
-                                </form>
-                            </div>
-                        </td>
+                        @if (auth()->user()->role === 'admin')
+                            <td class="px-4 py-3">
+                                <div class="flex justify-end gap-2">
+                                    <a href="{{ route('kunjungan.edit', $item->id) }}" class="px-2.5 py-1 rounded border border-stone-300 text-stone-700 text-xs font-medium hover:bg-stone-100">Edit</a>
+                                    <form action="{{ route('kunjungan.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-2.5 py-1 rounded border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
+                        @endif
                     </tr>
                 @empty
                     <tr>

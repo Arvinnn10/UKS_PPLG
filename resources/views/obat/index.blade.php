@@ -8,9 +8,11 @@
         <h1 class="text-xl font-bold text-stone-900">Stok Obat & Perlengkapan P3K</h1>
         <p class="text-xs text-stone-500 mt-0.5">Pantau ketersediaan dan tanggal kadaluarsa obat UKS</p>
     </div>
-    <a href="{{ route('obat.create') }}" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition">
-        + Tambah Obat
-    </a>
+    @if (auth()->user()->role === 'admin')
+        <a href="{{ route('obat.create') }}" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition">
+            + Tambah Obat
+        </a>
+    @endif
 </div>
 
 <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
@@ -24,7 +26,9 @@
                     <th class="px-4 py-3 font-semibold">Kategori</th>
                     <th class="px-4 py-3 font-semibold">Stok</th>
                     <th class="px-4 py-3 font-semibold">Kadaluarsa</th>
-                    <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                    @if (auth()->user()->role === 'admin')
+                        <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                    @endif
                 </tr>
             </thead>
             <tbody class="divide-y divide-stone-200">
@@ -48,16 +52,18 @@
                             </span>
                         </td>
                         <td class="px-4 py-3 text-stone-600 tabular-nums">{{ $item->tanggal_kadaluarsa }}</td>
-                        <td class="px-4 py-3">
-                            <div class="flex justify-end gap-2">
-                                <a href="{{ route('obat.edit', $item->id) }}" class="px-2.5 py-1 rounded border border-stone-300 text-stone-700 text-xs font-medium hover:bg-stone-100">Edit</a>
-                                <form action="{{ route('obat.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="px-2.5 py-1 rounded border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50">Hapus</button>
-                                </form>
-                            </div>
-                        </td>
+                        @if (auth()->user()->role === 'admin')
+                            <td class="px-4 py-3">
+                                <div class="flex justify-end gap-2">
+                                    <a href="{{ route('obat.edit', $item->id) }}" class="px-2.5 py-1 rounded border border-stone-300 text-stone-700 text-xs font-medium hover:bg-stone-100">Edit</a>
+                                    <form action="{{ route('obat.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-2.5 py-1 rounded border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
+                        @endif
                     </tr>
                 @empty
                     <tr>
