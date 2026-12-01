@@ -15,6 +15,18 @@
     @endif
 </div>
 
+<form action="{{ route('obat.index') }}" method="GET" class="bg-white border border-stone-200 rounded-xl p-3 mb-4 flex flex-wrap items-center gap-2">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama obat atau kategori..." class="flex-1 min-w-[180px] border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+    <select name="stok" class="border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+        <option value="">Semua Stok</option>
+        <option value="menipis" {{ request('stok') == 'menipis' ? 'selected' : '' }}>Stok Menipis (&le; 10)</option>
+    </select>
+    <button type="submit" class="bg-stone-800 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-stone-900">Cari</button>
+    @if (request('search') || request('stok'))
+        <a href="{{ route('obat.index') }}" class="px-3 py-1.5 text-sm text-stone-500 hover:text-stone-800">Reset</a>
+    @endif
+</form>
+
 <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">

@@ -7,9 +7,22 @@ use Illuminate\Http\Request;
 
 class SiswaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $siswa = Siswa::latest()->get();
+        $query = Siswa::query();
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama', 'like', '%' . $request->search . '%')
+                  ->orWhere('kelas', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->filled('jurusan')) {
+            $query->where('jurusan', $request->jurusan);
+        }
+
+        $siswa = $query->latest()->get();
         return view('siswa.index', compact('siswa'));
     }
 

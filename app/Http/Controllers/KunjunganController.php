@@ -10,9 +10,24 @@ use Illuminate\Http\Request;
 
 class KunjunganController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kunjungan = Kunjungan::with(['siswa', 'obat'])->latest()->get();
+        $query = Kunjungan::with(['siswa', 'obat']);
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('keluhan', 'like', '%' . $request->search . '%')
+                  ->orWhereHas('siswa', function ($s) use ($request) {
+                      $s->where('nama', 'like', '%' . $request->search . '%');
+                  });
+            });
+        }
+
+        if ($request->filled('tanggal')) {
+            $query->whereDate('tanggal_kunjungan', $request->tanggal);
+        }
+
+        $kunjungan = $query->latest()->get();
         return view('kunjungan.index', compact('kunjungan'));
     }
 

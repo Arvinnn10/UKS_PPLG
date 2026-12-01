@@ -15,6 +15,21 @@
     @endif
 </div>
 
+<form action="{{ route('siswa.index') }}" method="GET" class="bg-white border border-stone-200 rounded-xl p-3 mb-4 flex flex-wrap items-center gap-2">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau kelas..." class="flex-1 min-w-[180px] border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+    <select name="jurusan" class="border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+        <option value="">Semua Jurusan</option>
+        <option value="PPLG" {{ request('jurusan') == 'PPLG' ? 'selected' : '' }}>PPLG</option>
+        <option value="TJKT" {{ request('jurusan') == 'TJKT' ? 'selected' : '' }}>TJKT</option>
+        <option value="Animasi" {{ request('jurusan') == 'Animasi' ? 'selected' : '' }}>Animasi</option>
+        <option value="DKV" {{ request('jurusan') == 'DKV' ? 'selected' : '' }}>DKV</option>
+    </select>
+    <button type="submit" class="bg-stone-800 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-stone-900">Cari</button>
+    @if (request('search') || request('jurusan'))
+        <a href="{{ route('siswa.index') }}" class="px-3 py-1.5 text-sm text-stone-500 hover:text-stone-800">Reset</a>
+    @endif
+</form>
+
 <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">

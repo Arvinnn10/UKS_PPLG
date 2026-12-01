@@ -8,9 +8,22 @@ use Illuminate\Support\Facades\Storage;
 
 class ObatController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $obat = Obat::latest()->get();
+        $query = Obat::query();
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama_obat', 'like', '%' . $request->search . '%')
+                  ->orWhere('kategori', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->stok === 'menipis') {
+            $query->where('jumlah_stok', '<=', 10);
+        }
+
+        $obat = $query->latest()->get();
         return view('obat.index', compact('obat'));
     }
 

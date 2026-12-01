@@ -21,6 +21,15 @@
     </div>
 </div>
 
+<form action="{{ route('kunjungan.index') }}" method="GET" class="bg-white border border-stone-200 rounded-xl p-3 mb-4 flex flex-wrap items-center gap-2">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama siswa atau keluhan..." class="flex-1 min-w-[180px] border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+    <input type="date" name="tanggal" value="{{ request('tanggal') }}" class="border border-stone-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-red-600">
+    <button type="submit" class="bg-stone-800 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-stone-900">Cari</button>
+    @if (request('search') || request('tanggal'))
+        <a href="{{ route('kunjungan.index') }}" class="px-3 py-1.5 text-sm text-stone-500 hover:text-stone-800">Reset</a>
+    @endif
+</form>
+
 <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
