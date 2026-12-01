@@ -1,5 +1,8 @@
 {
     "version": 2,
+    "framework": null,
+    "buildCommand": "echo ok",
+    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.3"
